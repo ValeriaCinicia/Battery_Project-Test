@@ -1,0 +1,200 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  height: 100vh;
+  
+}
+
+/* Sidebar */
+.sidebar {
+  width: 300px;
+  background-color: rgb(64, 0, 128); /* viola scuro */
+  padding: 20px;
+  border-right: 1px solid #ccc;
+  box-sizing: border-box;
+  color: white;
+  max-height: 100vh;          /* altezza massima dello schermo */
+  overflow-y: auto;           /* attiva lo scroll verticale se serve */
+}
+
+.sidebar h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: white;
+}
+
+.sidebar label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: white;
+}
+
+.sidebar input,
+.sidebar select {
+  width: 100%;
+  padding: 6px;
+  font-size: 14px;
+  box-sizing: border-box;
+  margin-top: 5px;
+}
+
+.confirm-button {
+  display: block;
+  margin-top:60px;
+  width: 80%;
+  margin: 20px auto; /* centra nella sidebar */
+  padding: 12px 16px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 20px;
+  background-color: rgb(128, 0, 255);
+  color: white;
+  border: none;
+  border-radius: 25px; /* stondato */
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.3s ease;
+  
+}
+
+.confirm-button i {
+  margin-right: 8px; /* spazio tra icona e testo */
+}
+
+.confirm-button:hover {
+  background-color: rgb(115, 0, 230);
+}
+
+
+/* Main content */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #f9f9f9;
+}
+
+/* Toolbar sopra il canvas */
+.toolbar {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  background-color: rgb(64, 0, 128);
+  padding: 10px 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 15px;
+  align-items: center;
+}
+
+.toolbar button {
+  background-color: rgb(255, 255, 255);
+  border: none;
+  padding: 10px 14px;
+  font-size: 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.toolbar button:hover {
+  background-color: #cccccc;
+}
+.toolbar button.active {
+  background-color: rgb(207, 207, 207);
+}
+
+canvas {
+  border: 2px solid #333;
+  background-color: white;
+  cursor: crosshair;
+}
+
+button {
+  margin: 5px;
+  padding: 8px 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.active {
+  background-color: #ffcccc;
+}
+
+/* Pulsante Torna alla Home */
+.home-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: transparent;
+  border: none;
+  color: rgb(0, 0, 0);
+  font-size: 24px;
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 50%;
+  transition: color 0.3s;
+  z-index: 9999;
+}
+
+.home-button:hover {
+  color: rgb(200, 200, 200);
+}
+
+.field-error {
+  color: red;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(89, 0, 179,0.8);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.spinner-container {
+  text-align: center;
+}
+
+.custom-spinner {
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(255, 255, 255, 0.3);
+  border-top: 6px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  color: white;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.d-none {
+  display: none !important;
+}
+
+
+

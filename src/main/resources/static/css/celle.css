@@ -1,0 +1,175 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.card {
+    border-radius: 10px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: scale(1.01);
+}
+
+.card img {
+    height: 300px;
+    width: auto;
+    object-fit: contain;
+}
+
+
+
+.topbar {
+    width: 100%;
+    height: 70px;
+    background-color: rgb(71, 2, 147);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.topbar-left .brand-name {
+    font-size: 1.2rem;
+	font-family: Arial, sans-serif;
+}
+
+.topbar-right .home-link {
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.topbar-right .home-link:hover {
+    color: #ddd;
+}
+
+.search-bar {
+    background: linear-gradient(135deg, #8F00FF, #5e2a9a); 
+    border-radius: 8px;
+    margin-bottom: 30px; /* SPINGE IN BASSO i filtri */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* leggero ombreggiamento */
+
+}
+
+
+.search-bar .form-control:focus {
+    border: 2px solid rgb(71, 2, 147);
+    box-shadow: 0 0 0 0.2rem rgba(75, 0, 130, 0.25); /* sfumatura viola */
+}
+
+
+.filtro-sidebar {
+    background-color: rgb(71, 2, 147); 
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+}
+
+.filtro-sidebar label {
+    color: white;
+    font-weight: 500;
+}
+
+.filtro-sidebar .form-control,
+.filtro-sidebar .form-select {
+    background-color: #fff;
+    color: #000;
+}
+
+.filtro-sidebar .btn {
+    background-color: rgb(71, 2, 147);
+    color: white;
+    border: none;
+    font-weight: 500;
+}
+
+.filtro-sidebar .btn:hover {
+    background-color: rgb(71, 2, 147);
+}
+
+
+.pagination .page-link {
+    color: rgb(71, 2, 147); 
+    border: 1px solid #ddd;
+}
+
+.pagination .page-link:hover {
+    background-color: #f2e6ff; 
+    color: rgb(71, 2, 147);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: rgb(71, 2, 147);
+    border-color: rgb(71, 2, 147);
+    color: white;
+}
+
+
+.pagination .page-item.disabled .page-link {
+    color: #ccc;
+    background-color: #f8f9fa;
+}
+
+.pagination .page-link:focus {
+    box-shadow: none;
+    outline: none;
+}
+
+.custom-apply-btn {
+  background-color: rgb(128, 0, 255) !important; /* viola Bootstrap */
+  border: none;
+  color: white;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.custom-apply-btn:hover {
+  background-color: #5a32a3;
+  transform: translateY(-1px);
+}
+
+.custom-apply-btn:active {
+  background-color: #4b288a;
+  transform: translateY(1px);
+}
+
+.topbar-right a i {
+    font-size: 1.5rem;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+.topbar-right a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+}
+
+.btn-outline-secondary{
+	color:#f8f9fa;
+	background-color: #5a32a3;
+	border-color: #5a32a3;
+}
+
+.btn-outline-secondary:hover{
+	color:#f8f9fa;
+	background-color: rgb(132, 92, 205);
+	border-color: #5a32a3;
+}
+
+.custom-alert {
+    background-color: rgb(192, 172, 230); 
+    color: rgb(64, 0, 128);
+    border: 1px solid rgb(132, 92, 205);
+}

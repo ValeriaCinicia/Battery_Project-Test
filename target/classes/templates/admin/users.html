@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Users</title>
+    <link rel="stylesheet" th:href="@{/css/users.css}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="topbar">
+        <div class="topbar-left">
+            <span class="brand-name">2BD - Battery Build Design - Admin</span>
+        </div>
+        <div class="topbar-right">
+            <a href="/" class="home-link" title="Home">
+                <i class="fas fa-home"></i>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+		<div class="d-flex justify-content-between align-items-center mb-4">
+		    <h2 class="fw-bold">Registered Users</h2>
+		    <div class="user-count-box">
+		      Total: <span th:text="${size}">0</span>
+		    </div>
+		  </div>
+
+
+        <div class="table-responsive">
+            <table class="table table-striped table-hover shadow rounded">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Surname</th>
+                        <th>Email</th>
+                        <th>Date of Birth</th>
+						<th>Role</th>
+                    </tr>
+                </thead>
+				<tbody>
+				    <tr th:each="cred, iterStat : ${credentialsList}">
+				        <td th:text="${cred.user.name}">Mario</td>
+				        <td th:text="${cred.user.surname}">Rossi</td>
+				        <td th:text="${cred.user.email}">email@example.com</td>
+				        <td th:text="${#temporals.format(cred.user.birthDate, 'yyyy-MM-dd')}">1990-01-01</td>
+				        <td th:text="${cred.role}">USER</td>
+				    </tr>
+				</tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

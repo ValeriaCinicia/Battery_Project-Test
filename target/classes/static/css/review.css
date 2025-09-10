@@ -1,0 +1,181 @@
+/* Impostazioni generali */
+body {
+    font-family: Arial, sans-serif;
+    /*background: linear-gradient(to bottom, rgb(64, 0, 128), rgb(90, 0, 181), rgb(119, 0, 238), rgb(177, 100, 255));*/
+    margin: 0;
+    padding: 0;
+	background-size: cover;
+	background-repeat: no-repeat;
+	background-position: center 40%; 
+	background-attachment: fixed;
+	min-height: 100vh;
+}
+
+* {
+    box-sizing: border-box;  /*per evitare che padding sfori la larghezza*/
+}
+
+
+/* Navbar viola in alto */
+.topbar {
+    width: 100%;
+    background-color: rgb(71, 2, 147); 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+}
+
+/* Nome brand a sinistra */
+.topbar-left .brand-name {
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+
+/* Casetta a destra nella navbar */
+.topbar-right a {
+    color: white;
+    font-size: 22px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.topbar-right a:hover {
+    color: #dddddd;
+}
+
+
+/* Contenitore principale */
+.container {
+    max-width: 950px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Titolo */
+h1 {
+    text-align: center;
+    color: #222;
+    margin-bottom: 30px;
+}
+
+/* Contenitore recensioni */
+.review-container {
+    margin-top: 20px;
+}
+
+/* Singola recensione */
+.review {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+
+/* Riga con testo + cestino */
+.review-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Testo recensione (nero) */
+.review-text {
+    color: #000000;
+    font-size: 16px;
+    flex-grow: 1;
+    margin: 0;
+}
+
+/* Autore recensione (grigio) */
+.review-author {
+    font-size: 14px;
+    color: #888888;
+    margin-top: 5px;
+    display: block;
+}
+
+/* Icona cestino */
+.delete-icon {
+    color: rgb(0, 0, 0);
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.delete-icon:hover {
+    color: rgb(128, 128, 128);
+}
+
+.stars-inline {
+  display: inline-flex;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+.star {
+  font-size: 1.2rem;
+  color: #ccc;
+}
+
+.star.active {
+  color: gold;
+}
+.success-message {
+  background-color: #d4edda;
+  color: #155724;
+  border-left: 6px solid #28a745;
+  padding: 12px 16px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  font-family: 'Arial', sans-serif;
+  font-size: 15px;
+  max-width: 400px; /* oppure 300px se vuoi ancora più stretto */
+  margin: 16px auto; /* centra il messaggio */
+}
+
+.title-section {
+    margin-top: 60px;
+    margin-bottom: 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #8F00FF, #5e2a9a);
+    color: white !important;
+    padding: 30px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.title-section h1 {
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 1px;
+	color:white;
+}
+.review-wrapper {
+    width: 80%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+.title-section h1 {
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 1px;
+}
+
+.review-separator {
+    margin: 30px 0;
+    border: none;
+    border-top: 1px solid #ccc;
+}
+

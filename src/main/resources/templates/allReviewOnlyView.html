@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Form All Review</title>
+    <link rel="stylesheet" th:href="@{/css/reviewUser.css}">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+	<header class="topbar">
+	    <div class="topbar-left">
+	        <span class="brand-name">2BD - Battery Build Design - Admin</span>
+	    </div>
+	    <div class="topbar-right">
+	        <a th:href="@{/}" title="Home">
+	            <i class="fa-solid fa-house"></i>
+	        </a>
+	    </div>
+	</header>
+	<div th:if="${successDelete}" class="success-message">
+	    <i class="fa-solid fa-check-circle" style="margin-right: 8px;"></i>
+	    <span th:text="${successDelete}">Review deleted successfully.</span>
+	</div>
+	<div class="review-wrapper">
+	<div class="title-section">
+	    <h1>All Review</h1>
+	</div>
+	<div class="container">
+
+	    <!-- Recensioni personali -->
+	    <div th:if="${mieRecensioni != null and !mieRecensioni.isEmpty()}">
+			<p class="manage-note">
+			    To manage your reviews, please visit your 
+			    <a th:href="@{/profile}" class="profile-link">personal area</a>.
+			</p>
+
+	        <div class="review-card" th:each="rev : ${mieRecensioni}">
+	         
+	            <p class="review-text" th:text="${rev.testo}">Testo recensione</p>
+	            <div class="stars-inline">
+	                <span th:each="i : ${#numbers.sequence(1, 5)}"
+	                      th:classappend="${i <= rev.voto} ? 'star active' : 'star'">&#9733;</span>
+	            </div>
+	            <div class="review-meta">
+	                - <span th:text="${rev.autore.name + ' ' + rev.autore.surname}">Nome Cognome</span> -
+	                
+	            </div>
+	        </div>
+
+	        <!-- Separatore -->
+	        <hr class="review-separator">
+	    </div>
+
+	    <!-- Tutte le altre recensioni -->
+	    <div th:each="rev : ${altreRecensioni}">
+	        <div class="review-card">
+	            
+	            <p class="review-text" th:text="${rev.testo}">Testo recensione</p>
+	            <div class="stars-inline">
+	                <span th:each="i : ${#numbers.sequence(1, 5)}"
+	                      th:classappend="${i <= rev.voto} ? 'star active' : 'star'">&#9733;</span>
+	            </div>
+	            <div class="review-meta">
+	                - <span th:text="${rev.autore.name + ' ' + rev.autore.surname}">Nome Cognome</span> -
+	               
+	        </div>
+	    </div>
+
+	</div>
+
+	</div>
+	
+	
+	<script>
+	  window.addEventListener('DOMContentLoaded', () => {
+	    const successMessage = document.querySelector('.success-message');
+	    if (successMessage) {
+	      setTimeout(() => {
+	        successMessage.style.transition = 'opacity 0.5s ease';
+	        successMessage.style.opacity = '0';
+	        setTimeout(() => successMessage.remove(), 500); // rimuove l'elemento dopo il fade out
+	      }, 3000); // 3 secondi prima di iniziare a scomparire
+	    }
+	  });
+	</script>
+
+</body>
+</html>

@@ -1,0 +1,162 @@
+/* Reset base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e0033, #3a0ca3, #5f2c82, #2c003e);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    background: none;
+    padding: 25px 30px;
+    border: none;
+    box-shadow: none;
+    width: 100%;
+    max-width: 440px; /*più piccolo */
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: rgb(255, 255, 255);
+    font-size: 24px;
+}
+
+form div {
+    margin-bottom: 30px;
+}
+
+label {
+    display: block;
+    margin-bottom: 30px;
+    color: #444;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"] {
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: rgb(128, 0, 255); /* viola acceso */
+    outline: none;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 11px;
+    background-color: rgb(128, 0, 255);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: rgb(128, 0, 255);
+}
+
+.alert-error {
+    background-color: #ffdddd;
+    color: rgb(255, 255, 255);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    border: 1px solid #e0b4b4;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.login-here {
+    margin-top: 15px;
+    font-size: 14px;
+	
+}
+
+.login-here p {
+    color: rgb(255, 255, 255);
+}
+
+.login-here a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    font-weight: bold;
+	font-size: 14px;
+}
+
+.login-here a:hover {
+    text-decoration: underline;
+}
+
+/*////////////////////////MODIFICA OCCHIO/////////////////////*/
+.password-wrapper {
+    position: relative;
+}
+
+.password-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-field input {
+    width: 100%;
+    padding-right: 35px; /* spazio per l’icona */
+}
+
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    cursor: pointer;
+    color: #888;
+    font-size: 14px;
+}
+
+
+/* Pulsante Torna alla Home */
+.home-button {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: transparent;
+    border: none;
+    color: #fff;
+    font-size: 24px;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 50%;
+    transition: color 0.3s;
+	z-index: 9999;   /*mi ha permesso di far funzionare il tasto home, altrimenti mi creava conflitti inspiegabili*/
+}
+
+.home-button:hover {
+    color: rgb(192, 192, 192);
+}
+
+.error-message {
+    color: rgb(255, 255, 255);
+    font-size: 0.85em;
+    margin-top: 4px;
+}
+
+

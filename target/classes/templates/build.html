@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Line Drawing with Battery Parameters</title>
+  <link rel="stylesheet" href="/css/canvas.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+	<a href="/" class="home-button">   
+	    <i class="fa-solid fa-house"></i>
+	</a>
+
+	<form th:action="@{/genera-progetti}" method="post" th:object="${specifiche}" onsubmit="showLoadingOverlay()">
+		
+		<label for="batteryType">Type *</label>
+		<select th:field="*{batteryType}" id="batteryType" >
+		  <option value="">Select a type</option>
+		  <option value="18650">18650</option>
+		  <option value="14500">14500</option>
+		  <option value="26650">26650</option>
+		  <option value="CR123A">CR123A</option>
+		</select>
+		<div th:if="${#fields.hasErrors('batteryType')}" th:errors="*{batteryType}" class="field-error"></div>
+
+		<label for="totalVoltage">Total Battery Voltage *</label>
+		<input type="number" step="any" th:field="*{totalVoltage}" id="totalVoltage" placeholder="i.e. 12 V" >
+		<div th:if="${#fields.hasErrors('totalVoltage')}" th:errors="*{totalVoltage}" class="field-error"></div>
+
+		<label for="totalBatteryCurrent">Total Battery Current *</label>
+		<input type="number" step="any" th:field="*{totalBatteryCurrent}" id="totalBatteryCurrent" placeholder="i.e. 20000 mAh"  >
+		<div th:if="${#fields.hasErrors('totalBatteryCurrent')}" th:errors="*{totalBatteryCurrent}" class="field-error"></div>
+		
+		<label for="ratedCapacity">Rated Capacity *</label>
+		<input type="number" step="any" th:field="*{ratedCapacity}" id="ratedCapacity" placeholder="i.e. 2000 mAh" >
+		<div th:if="${#fields.hasErrors('ratedCapacity')}" th:errors="*{ratedCapacity}" class="field-error"></div>
+		
+		<label for="nominalVoltage">Nominal Voltage *</label>
+		<input type="number" step="any" th:field="*{nominalVoltage}" id="nominalVoltage" placeholder="i.e. 3.7 V">
+				
+		<label for="maxDischarge">Max Discharging Current</label>
+		<input type="number" step="any" th:field="*{maxDischarge}" id="maxDischarge" placeholder="i.e. 10 A">
+
+		<label for="maxChargeVoltage">Maximum Charge Voltage</label>
+		<input type="number" step="any" th:field="*{maxChargeVoltage}" id="maxChargeVoltage" placeholder="i.e. 4.2 V">
+
+		<label for="chargingCurrent">Charging Current</label>
+		<input type="number" step="any" th:field="*{chargingCurrent}" id="chargingCurrent" placeholder="i.e. 1.5 A">
+		
+		<input type="hidden" id="disegnoJsonField" th:field="*{disegnoJson}" >
+		
+
+		<button type="submit" class="confirm-button">
+		  <i class="fa-solid fa-paper-plane"></i> Submit
+		</button>
+
+
+
+	</form>
+
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <!--<h1>Draw Lines with Measurement</h1>-->
+
+    <!-- Toolbar sopra il canvas -->
+	<div class="toolbar">
+	  <button class="pen" onclick="setPenMode()" title="Pen">
+	    <i class="fa-solid fa-pen"></i>
+	  </button>
+	  <button class="eraser" onclick="toggleEraser()" title="Eraser">
+	    <i class="fa-solid fa-eraser"></i>
+	  </button>
+	  <button onclick="clearCanvas()" title="Clear all">
+	    <i class="fa-solid fa-trash-can"></i>
+	  </button>
+	  <button onclick="undoLastLine()" title="UndoLastLine">
+	    <i class="fa-solid fa-rotate-left"></i>
+	  </button>
+	  <button title="Upload">
+	    <label for="fileUpload" style="cursor: pointer; margin: 0;">
+	      <i class="fa-solid fa-image"></i>
+	    </label>
+	    <input type="file" id="fileUpload" accept="image/*" style="display: none" />
+	  </button>
+
+	</div>
+
+    <canvas id="myCanvas" width="950" height="520"></canvas>
+	<div id="canvasError" style="display: none; color: red; margin-top: 10px; font-size: 14px;"></div>
+  </div>
+  
+  <div id="loadingOverlay" class="loading-overlay d-none">
+    <div class="spinner-container">
+      <div class="custom-spinner"></div>
+      <div class="loading-text">Generating proposals... Please wait.</div>
+    </div>
+  </div>
+
+  <script src="/js/canvas-script.js"></script>
+  <script>
+    function showLoadingOverlay() {
+      document.getElementById('loadingOverlay').classList.remove('d-none');
+    }
+
+    window.addEventListener('pageshow', function(event) {
+      if (event.persisted) {
+        // Navigazione con "back" dal browser: nascondi overlay se presente
+        document.getElementById('loadingOverlay').classList.add('d-none');
+      }
+    });
+  </script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const form = document.querySelector("form[action='/genera-progetti']");
+      form.addEventListener("submit", () => {
+        document.getElementById("loadingOverlay").classList.remove("d-none");
+      });
+    });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const errorFields = document.querySelectorAll(".field-error");
+      const hasErrors = Array.from(errorFields).some(div => div.textContent.trim().length > 0);
+      if (hasErrors) {
+        document.getElementById("loadingOverlay").classList.add("d-none");
+      }
+    });
+  </script>
+  </body>
+
+  
+</body>
+</html>

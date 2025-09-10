@@ -1,0 +1,170 @@
+/* Applica font coerente a tutta la pagina */
+body, input, button, select, textarea {
+    font-family: 'Rubik', sans-serif;
+}
+
+body {
+    background-image: url('/images/edit2.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center 40%;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+
+
+/* Topbar */
+   .topbar {
+       width: 100%;
+       height: 70px;
+       background-color: rgb(71, 2, 147);
+       color: white;
+       display: flex;
+       justify-content: space-between;
+       align-items: center;
+       padding: 0 30px;
+       position: sticky;
+       top: 0;
+       z-index: 1000;
+       box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+   }
+
+   .brand-name {
+       font-size: 1.2em;
+	   font-family: Arial, sans-serif;
+
+   }
+
+   .home-link {
+       color: white;
+       font-size: 1.5em;
+       text-decoration: none;
+       transition: color 0.2s ease;
+   }
+
+   .home-link:hover {
+       color: #ccc;
+   }
+   
+
+/* Card di modifica profilo */
+.card {
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+/* Titolo principale */
+.card h4 {
+    font-size: 1.4rem;
+	color: rgb(90, 0, 181) !important;
+    border-left: 4px solid rgb(116, 0, 232);
+    padding-left: 12px;
+}
+
+/* Etichette dei form */
+.form-label {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Input */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: rgb(116, 0, 232);
+    box-shadow: 0 0 0 0.2rem rgba(116, 0, 232, 0.2);
+}
+
+/* Pulsanti */
+.btn-success {
+    background-color: rgb(90, 0, 181);
+    border-color: rgb(90, 0, 181);
+    font-weight: 500;
+}
+
+.btn-success:hover {
+    background-color: rgb(119, 0, 238);
+    border-color: rgb(119, 0, 238);
+}
+
+.btn-success:active {
+    background-color: rgb(128, 0, 255) !important; 
+    border-color: rgb(128, 0, 255) !important;
+    color: white !important;
+    box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+}
+
+.btn-outline-secondary {
+    border-radius: 8px;
+    padding: 6px 14px;
+}
+
+
+.btn-outline-secondary:hover{
+	background-color:rgb(192, 192, 192) !important;
+}
+
+.btn-primary{
+	background-color: rgb(90, 0, 181);
+	border-color: rgb(90, 0, 181);
+}
+.btn-primary:hover {
+    background-color: rgb(119, 0, 238);
+    border-color: rgb(119, 0, 238);
+}
+
+.btn-primary:active {
+    background-color: rgb(128, 0, 255) !important; 
+    border-color: rgb(128, 0, 255) !important;
+    color: white !important;
+    box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+}
+
+/* Link "Change password" */
+a.text-decoration-none {
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+a.text-decoration-none:hover {
+    color: rgb(119, 0, 238);
+    text-decoration: underline;
+}
+
+/* Errori */
+.text-danger {
+    font-size: 0.875rem;
+}
+
+/* Alert validazione */
+.alert-danger {
+    border-radius: 8px;
+    font-size: 0.95rem;
+    padding: 10px 16px;
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.password-field {
+    position: relative;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: #666;
+}
+.toggle-password i {
+    font-size: 0.8rem; 
+    color: #666;
+}
+

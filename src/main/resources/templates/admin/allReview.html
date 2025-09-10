@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Form All Review</title>
+    <link rel="stylesheet" th:href="@{/css/review.css}">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+	<header class="topbar">
+	    <div class="topbar-left">
+	        <span class="brand-name">2BD - Battery Build Design - Admin</span>
+	    </div>
+	    <div class="topbar-right">
+	        <a th:href="@{/}" title="Home">
+	            <i class="fa-solid fa-house"></i>
+	        </a>
+	    </div>
+	</header>
+	<div th:if="${successDelete}" class="success-message">
+	    <i class="fa-solid fa-check-circle" style="margin-right: 8px;"></i>
+	    <span th:text="${successDelete}">Review deleted successfully.</span>
+	</div>
+	<div class="review-wrapper">
+	<div class="title-section">
+	    <h1>All Review</h1>
+	</div>
+	<div class="container">
+	  
+	    <div class="review-container">
+			<div class="review" th:each="rev : ${tutteRecensioni}">
+			    <div class="review-row">
+			        <span class="review-text" th:text="${rev.testo}">Testo della recensione</span>
+			        <a th:href="@{'/deleteRev/' + ${rev.id}}" class="delete-icon" title="Elimina recensione">
+			            <i class="fa-solid fa-trash"></i>
+			        </a>
+			    </div>
+				<div class="stars-inline">
+				        <span th:each="i : ${#numbers.sequence(1, 5)}"
+				              th:classappend="${i <= rev.voto} ? 'star active' : 'star'">&#9733;</span>
+				    </div>
+			    <span class="review-author" th:text="'- ' + ${rev.autore.name} + ' ' + ${rev.autore.surname} + ' -'">Autore</span>
+			</div>
+	    </div>
+	</div>
+	</div>
+
+	
+	
+	<script>
+	  window.addEventListener('DOMContentLoaded', () => {
+	    const successMessage = document.querySelector('.success-message');
+	    if (successMessage) {
+	      setTimeout(() => {
+	        successMessage.style.transition = 'opacity 0.5s ease';
+	        successMessage.style.opacity = '0';
+	        setTimeout(() => successMessage.remove(), 500); // rimuove l'elemento dopo il fade out
+	      }, 3000); // 3 secondi prima di iniziare a scomparire
+	    }
+	  });
+	</script>
+
+</body>
+</html>

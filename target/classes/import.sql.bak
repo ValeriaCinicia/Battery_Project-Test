@@ -1,0 +1,11 @@
+INSERT INTO cella (codice, rivenditore, tipologia, capacita, tensione_nominale, prezzo_medio, descrizione, url_image) VALUES ('NCR18650B', 'TME', 'Li-ion 18650', 3.35, 3.6, 8.10, 'Batterie ricaricabili Li-on 18650, Panasonic', 'https://www.batteryatom.it/wp-content/uploads/2021/03/panasonic-ncr18650b-03.jpg');
+INSERT INTO cella (codice, tipologia, capacita, tensione_nominale, prezzo_medio, descrizione, url_image) VALUES ('PN2-18650', 'Li-ion 18650', 3.35, 3.6, 8.10, 'Batterie ricaricabili Li-on 18650, Panasonic', 'https://www.batteryatom.it/wp-content/uploads/2021/03/panasonic-ncr18650b-03.jpg');
+INSERT INTO cella (codice, tipologia, capacita, tensione_nominale, prezzo_medio, descrizione, url_image) VALUES ('PN3-18650', 'Li-ion 18650', 3.35, 3.6, 8.10, 'Batterie ricaricabili Li-on 18650, Panasonic', 'https://www.batteryatom.it/wp-content/uploads/2021/03/panasonic-ncr18650b-03.jpg');
+INSERT INTO cella (codice, tipologia, capacita, tensione_nominale, prezzo_medio, descrizione, url_image) VALUES ('PN4-18650', 'Li-ion 18650', 3.35, 3.6, 8.10, 'Batterie ricaricabili Li-on 18650, Panasonic', 'https://www.batteryatom.it/wp-content/uploads/2021/03/panasonic-ncr18650b-03.jpg');
+INSERT INTO cella (codice, tipologia, capacita, tensione_nominale, prezzo_medio, descrizione, url_image) VALUES ('PN5-18650', 'Li-ion 18650', 3.35, 3.6, 8.10, 'Batterie ricaricabili Li-on 18650, Panasonic', 'https://www.batteryatom.it/wp-content/uploads/2021/03/panasonic-ncr18650b-03.jpg');
+INSERT INTO cella (codice, tipologia, capacita, tensione_nominale, prezzo_medio, descrizione, url_image) VALUES ('PN6-18650', 'Li-ion 18650', 3.35, 3.6, 8.10, 'Batterie ricaricabili Li-on 18650, Panasonic', 'https://www.batteryatom.it/wp-content/uploads/2021/03/panasonic-ncr18650b-03.jpg');
+-- Lamierino 1
+INSERT INTO lamierino (codice, rivenditore, materiale, spessore, lunghezza, larghezza, prezzo_medio, descrizione, url_image) VALUES ('LMR1001', 'Amazon', 'Acciaio nichelato', 0.1, 5, 8, 5,'Piastra in lamiera di Nichel per saldatura a punti','https://m.media-amazon.com/images/I/41kgvz2p5cL.AC_SX679.jpg');
+
+
+

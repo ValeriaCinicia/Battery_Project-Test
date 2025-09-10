@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2BD - Battery Build Design</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+	<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+	<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+<body>
+
+    <!-- Barra di navigazione statica (iniziale) -->
+    <header class="static-header">
+        <nav>
+            <div class="logo">2BD</div>
+            <div class="nav-links">
+			<!-- VISUALIZZA LOGIN se NON autenticato -->
+			<span sec:authorize="!isAuthenticated()">
+			    <a href="/login">Login</a>
+			</span>   
+
+			<!-- VISUALIZZA TENDINA ACCOUNT se autenticato -->
+			<div class="dropdown" sec:authorize="isAuthenticated()">
+			    <button class="dropbtn" onclick="toggleDropdown(event)" data-target="dropdown1">
+			        <i class="fa-solid fa-user" style="margin-right: 8px;"></i>
+			        Hello&nbsp;<span th:text="${nomeUtente}">Utente</span>    <!--&nbsp; è per forzare lo spazio tra le due parole-->
+			    </button>
+			    <div class="dropdown-content" id="dropdown1">
+					<a href="/profile">
+					  <i data-lucide="settings"></i> Profile
+					</a>
+					<a href="/profile/salvate">
+					  <i data-lucide="user"></i> Personal Area
+					</a>
+					<hr>
+					<form th:action="@{/logout}" method="post" class="logout-form">
+					  <button type="submit">
+					    <i data-lucide="log-out"></i> Logout
+					  </button>
+					</form>
+			    </div>
+			</div>
+   
+            <a href="https://www.4spark.it/">4Spark</a>
+            </div>
+        </nav>
+    </header>
+    
+    <section class="hero">
+        <div class="content">
+            <h1>2BD - Battery Build Design</h1>
+            <p>Design your battery in a simple and intuitive way.</p>
+            <div class="buttons">
+                <a href="/catalogo" class="btn">Catalog</a>
+                <a href="/build" class="btn build">Build</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barra di navigazione dinamica (compare con lo scroll) -->
+    <header class="dynamic-header">
+        <nav>
+            <div class="logo">2BD</div>
+            <div class="nav-links">
+                <a href="/catalogo">Catalog</a>
+                <a href="/build" class="btn build">Build</a>
+				<!-- VISUALIZZA LOGIN se NON autenticato -->
+				<span sec:authorize="!isAuthenticated()">
+				    <a href="/login">Login</a>
+				</span>
+
+				<!-- VISUALIZZA TENDINA ACCOUNT se autenticato -->
+				<div class="dropdown" sec:authorize="isAuthenticated()">
+					<a href="#" class="dropbtn" onclick="toggleDropdown(event)" data-target="dropdown2" role="button">Account</a>
+				    </button>
+				    <div class="dropdown-content" id="dropdown2">
+						<a href="/profile">
+						  <i data-lucide="settings"></i> Profile
+						</a>
+						<a href="/profile/salvate">
+						  <i data-lucide="user"></i> Personal Area
+						</a>
+						<hr>	
+						<form th:action="@{/logout}" method="post" class="logout-form">
+						  <button type="submit">
+						    <i data-lucide="log-out"></i> Logout
+						  </button>
+						</form>
+				    </div>
+				</div>
+
+                <a href="https://www.4spark.it/">4Spark</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="project">
+        <div class="container">
+            <div class="text-content">
+                <h2>The Project</h2>
+                <p>Battery Build Designer is a designing tool for battery packs with lithium cells, even in complex shapes.</p>
+                <p>It allows you to define voltage, current, and draw the desired shape. The software automatically generates the arrangement of the cells within the chosen shape and suggests constraint adjustments to best meet the user’s requirements.</p>
+                <p>It supports lithium cells in 18650, 14450, 26650, and 26700 formats.</p>
+                <p>It offers the ability to export the design in 3D, making it easier to integrate into structures during the design phase. Additionally, it allows exporting nickel sheets in 2D, ready for manual or automatic pre-cutting using laser/CNC cutting machines.</p>
+            </div>
+            <div class="image-content">
+                <img src="/images/page2.png" alt="Battery Design">
+            </div>
+        </div>
+    </section>
+	
+	<section id="reviews">
+	  <h2>Reviews</h2>
+
+	  <!-- Lista recensioni affiancate -->
+	  <div class="review-container">
+	    <div class="review" th:each="rev : ${ultimeRecensioni}">
+	      <p th:text="${rev.testo}" class="fw-semibold fst-italic">Review text</p>
+
+	      <div class="stars-inline">
+	        <span th:each="i : ${#numbers.sequence(1, 5)}"
+	              th:classappend="${i <= rev.voto} ? 'star active' : 'star'">&#9733;</span>
+	      </div>
+
+	      <span th:text="'- ' + ${rev.autore.name} + ' ' + ${rev.autore.surname} + ' -'">Author</span>
+	    </div>
+	  </div>
+	  <div class="review-form" >	 	     
+	  	     <a href="/allReviewOnlyView" class="btn">View All</a>
+	  	  </div>
+
+	  <!-- Form di inserimento -->
+	  <div class="review-form" sec:authorize="isAuthenticated()">
+	    <form th:action="@{/review}" th:object="${review}" method="post">
+	      <textarea th:field="*{testo}" placeholder="Write your review..." ></textarea>
+		  <div th:if="${#fields.hasErrors('testo')}" class="error-message">
+		  		    <p th:errors="*{testo}">Please provide a rating.</p>
+		  		  </div>
+
+
+		  <div class="valutazione-container">
+		    <label class="valutazione-label">Your Valuation:</label>
+		    <div class="star-rating">
+		      <input type="radio" th:field="*{voto}" value="5" id="star5" >
+		      <label for="star5">&#9733;</label>
+
+		      <input type="radio" th:field="*{voto}" value="4" id="star4">
+		      <label for="star4">&#9733;</label>
+
+		      <input type="radio" th:field="*{voto}" value="3" id="star3">
+		      <label for="star3">&#9733;</label>
+
+		      <input type="radio" th:field="*{voto}" value="2" id="star2">
+		      <label for="star2">&#9733;</label>
+
+		      <input type="radio" th:field="*{voto}" value="1" id="star1">
+		      <label for="star1">&#9733;</label>
+		    </div>
+		  </div>
+		  <div th:if="${#fields.hasErrors('voto')}" class="error-message">
+		    <p th:errors="*{voto}">Please provide a rating.</p>
+		  </div>
+
+
+	      <button type="submit" class="btn" style="margin-top:20px">Submit Review</button>
+	    </form>
+	  </div>
+	</section>
+	
+	<footer class="footer">
+	  <p>&copy; 2025 4 Spark S.r.l - Battery Build Design</p>
+	</footer>
+
+
+    <script src="/js/script.js"></script>
+	<!--per icone tendina-->
+	<script>
+	  lucide.createIcons();
+	</script>
+
+	
+</body>
+</html>
+
+
+		  

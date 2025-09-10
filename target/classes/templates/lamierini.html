@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogo Lamierini</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" th:href="@{/css/lamierini.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="topbar">
+    <div class="topbar-left">
+        <span class="brand-name">2BD - Battery Build Design</span>
+    </div>
+    <div class="topbar-right d-flex align-items-center" style="gap: 1.8rem;">
+        <a href="/catalogo" class="back-link" title="Back">
+            <i class="fas fa-sign-out-alt fa-flip-horizontal"></i>
+        </a>
+        <a href="/" class="home-link" title="Home">
+            <i class="fas fa-home"></i>
+        </a>
+    </div>
+</nav>
+
+<div class="container-fluid mt-3">
+<form action="/lamierini" method="get" >
+
+        <!-- SEARCH BAR -->
+        <div class="search-bar px-4 py-3">
+            <div class="d-flex align-items-center gap-2">
+                <input type="text" name="query" class="form-control" placeholder="Search in catalog..."
+                       th:value="${query}">
+                <button type="submit" class="btn btn-light">Search</button>
+            </div>
+        </div>
+		<div class="row">
+<!--<div class="container-fluid mt-4">
+    <div class="row">-->
+        <!-- Sidebar filtri -->
+        <!--<div class="col-md-3">
+            <div class="filtro-sidebar">
+                <h5>Filter Results</h5>
+                <form action="/lamierini" method="get">
+                    <input type="hidden" name="page" value="0">
+
+                    <div class="mb-3">
+                        <label for="materiale" class="form-label">Material</label>
+                        <select class="form-select" name="materiale" id="materiale">
+                            <option value="">All</option>
+                            <option value="pure nickel strip">Pure Nickel Strip</option>
+                            <option value="steel strip">Steel Strip</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="prezzo" class="form-label">Max Price (€)</label>
+                        <input type="number" class="form-control" name="prezzoMax" id="prezzo" min="0" step="0.1">
+                    </div>
+
+                    <button type="submit" class="btn custom-apply-btn w-100">Apply Filters</button>
+                </form>
+            </div>
+        </div>-->
+
+        <!-- Lista lamierini -->
+		<div class="col-md-9 mx-auto">
+			<div class="alert text-center custom-alert" th:if="${lamierini.size() == 0}">
+			    <i class="fas fa-exclamation-circle me-2"></i>
+			    No results found. Try adjusting your search filters.
+			</div>
+
+            <div th:each="lamierino : ${lamierini}" class="card mb-3 w-100">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-3 text-center">
+                        <img th:src="${lamierino.urlImage}" alt="Lamierino"
+                             class="img-fluid p-3" style="max-height: 180px; max-width: 100%;">
+                    </div>
+                    <div class="col-md-9">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${lamierino.codice}"></h5>
+                            <p class="card-text" th:text="${lamierino.descrizione}"></p>
+                            <p class="card-text mb-1">
+                                <strong>Material:</strong> <span th:text="${lamierino.materiale}"></span><br>
+                                <strong>Optimal:</strong> <span th:text="${lamierino.optimal}"></span> &nbsp;
+                                <strong>Acceptable:</strong> <span th:text="${lamierino.acceptable}"></span> &nbsp;
+                                <strong>Poor:</strong> <span th:text="${lamierino.poor}"></span><br>
+                                <strong>Price:</strong> <span th:text="${lamierino.prezzoMedio} + ' €'"></span>
+                            </p>
+							<a th:href="@{'/lamierino/' + ${lamierino.id}}"  class="btn btn-outline-secondary btn-sm mt-2"> View Product</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Paginazione -->
+            <nav th:if="${totalePagine > 1}" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item" th:classappend="${paginaCorrente == 0} ? 'disabled'">
+                        <a class="page-link"
+                           th:href="@{/lamierini(page=${paginaCorrente - 1},
+                                                materiale=${materiale},
+                                                prezzoMax=${prezzoMax},
+                                                query=${param.query})}">
+                            Previous
+                        </a>
+                    </li>
+
+                    <li th:each="i : ${#numbers.sequence(0, totalePagine - 1)}"
+                        class="page-item"
+                        th:classappend="${i == paginaCorrente} ? 'active'">
+                        <a class="page-link"
+                           th:href="@{/lamierini(page=${i},
+                                                materiale=${materiale},
+                                                prezzoMax=${prezzoMax},
+                                                query=${param.query})}"
+                           th:text="${i + 1}"></a>
+                    </li>
+
+                    <li class="page-item" th:classappend="${paginaCorrente + 1 >= totalePagine} ? 'disabled'">
+                        <a class="page-link"
+                           th:href="@{/lamierini(page=${paginaCorrente + 1},
+                                                materiale=${materiale},
+                                                prezzoMax=${prezzoMax},
+                                                query=${param.query})}">
+                            Next
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+	
+</div>
+</form>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

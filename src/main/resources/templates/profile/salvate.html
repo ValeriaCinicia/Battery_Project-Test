@@ -1,0 +1,232 @@
+<!-- src/main/resources/templates/profile/salvate.html -->
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Saved Proposals</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/salvate.css">
+</head>
+<body>
+	
+<!-- Navbar -->
+<nav class="topbar d-flex justify-content-between align-items-center">
+  <span class="brand-name">2BD - Battery Build Design</span>
+  <a href="/" class="home-link" title="Home">
+    <i class="fas fa-home"></i>
+  </a>
+</nav>
+
+<div class="container py-5">
+	<div th:if="${successMessage}" id="successAlert" class="alert alert-success text-center fade show" role="alert">
+	  <span th:text="${successMessage}"></span>
+	</div>
+
+	<div class="search-section text-center text-white rounded p-4 mb-5">
+	  <h2 class="mb-3">Your Saved Proposals</h2>
+	  
+	  <form th:action="@{/profile/salvate}" method="get" class="search-form mx-auto">
+	    <div class="input-group w-75 mx-auto">
+	      <input type="text" class="form-control" name="nome"
+	             placeholder="Search proposal by name..." th:value="${searchTerm}">
+				 <button type="submit" class="btn btn-purple" title="Search">
+				   <i class="fas fa-search"></i>
+				 </button>
+	    </div>
+	  </form>
+	</div>
+
+  <div th:if="${proposte != null and !proposte.isEmpty()}">
+    <div class="mb-4" th:each="proposta : ${proposte}">
+      <div class="card d-flex flex-row align-items-center p-3 proposta-card">
+
+        <!-- Canvas -->
+        <canvas th:attr="id='canvas__' + ${proposta.id}"
+                width="360" height="300"
+                class="preview-canvas flex-shrink-0 me-4"
+                style="cursor: pointer;"
+                th:onclick="'showModalCanvas(' + ${proposta.id} + ')'">
+        </canvas>
+
+        <!-- Dettagli -->
+        <div class="flex-grow-1 ms-5">
+			<div th:attr="id='nome-container__' + ${proposta.id}" class="nome-container d-flex align-items-center gap-2">
+			  <h4 class="mb-0" th:attr="id='nome-testuale__' + ${proposta.id}" th:text="${proposta.nome}">Nome</h4>
+			  <button type="button" class="btn btn-sm btn-outline-secondary"
+			          th:attr="onclick='mostraFormModifica(' + ${proposta.id} + ')'">
+			    <i class="fas fa-pen icon-pencil-lowered"></i>
+			  </button>
+			</div>
+
+			<form th:action="@{/profile/proposte/{id}/modifica-nome(id=${proposta.id})}"
+			      method="post"
+			      th:attr="id='form-nome__' + ${proposta.id}"
+			      class="d-flex align-items-center gap-2 d-none">
+			  <input type="text" name="nuovoNome" th:value="${proposta.nome}" class="form-control form-control-sm" style="max-width: 200px;">
+			  <button type="submit" class="btn btn-sm btn-success">
+			    <i class="fas fa-check"></i>
+			  </button>
+			  <button type="button" class="btn btn-sm btn-secondary" th:attr="onclick='annullaModifica(' + ${proposta.id} + ')'">
+			    <i class="fas fa-times"></i>
+			  </button>
+			</form>
+			<p class="text-muted small mb-4 mt-3" th:utext="${proposta.descrizione}">Description</p>
+			
+			<!-- Bottone Remove -->
+			<form th:action="@{/proposte/{id}/rimuovi(id=${proposta.id})}" method="post" onsubmit="return confermaRimozione()">
+			  <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+			  <button type="submit" class="btn btn-remove">
+			    <i class="fas fa-trash-alt me-2"></i> Remove
+			  </button>
+			</form>
+        </div>
+
+        <!-- JSON nascosto -->
+        <div class="json-container d-none"
+             th:attr="data-id=${proposta.id}"
+             th:attrappend="id='json__' + ${proposta.id}">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div th:if="${proposte == null or proposte.isEmpty()}" class="alert alert-warning mt-4">
+    No saved proposals.
+  </div>
+</div>
+
+<!-- Script per disegnare da JSON -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('.json-container').forEach(div => {
+        const id = div.dataset.id;
+        const canvas = document.getElementById("canvas__" + id);
+        const ctx = canvas.getContext("2d");
+
+        fetch(`/api/proposte/${id}/json`)
+            .then(resp => resp.json())
+            .then(json => {
+                const layout = json.layout_data;
+                const scale = 0.6;
+
+                const coloriGruppi = [
+                  "#8F00FF", "#69359C", "#4A148C", "#6A0DAD", "#9457EB",
+                  "#BA55D3", "#9932CC", "#9966CC", "#B39EB5", "#D8BFD8",
+                  "#E0B0FF", "#70193D", "#702963", "#614051", "#5A4FCF",
+                  "#DF73FF", "#8A2BE2", "#483D8B", "#7A58C1", "#BF94E4"
+                ];
+
+                const mappaColori = {};
+                if (layout.gruppi?.length) {
+                    layout.gruppi.forEach((gruppo, i) => {
+                        const colore = coloriGruppi[i % coloriGruppi.length];
+                        gruppo.forEach(index => mappaColori[index] = colore);
+                    });
+                }
+
+                let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+                layout.circles.forEach(c => {
+                    const [cx, cy] = c.center;
+                    minX = Math.min(minX, cx);
+                    minY = Math.min(minY, cy);
+                    maxX = Math.max(maxX, cx);
+                    maxY = Math.max(maxY, cy);
+                });
+
+                const drawingWidth = (maxX - minX) * scale;
+                const drawingHeight = (maxY - minY) * scale;
+                const offsetX = (canvas.width - drawingWidth) / 2 - minX * scale;
+                const offsetY = (canvas.height - drawingHeight) / 2 - minY * scale;
+
+                if (layout.polygon?.length) {
+                    ctx.beginPath();
+                    layout.polygon.forEach(([x, y], i) => {
+                        const px = x * scale + offsetX;
+                        const py = y * scale + offsetY;
+                        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+                    });
+                    ctx.closePath();
+                    ctx.strokeStyle = "#000";
+                    ctx.stroke();
+                }
+
+                layout.circles.forEach((c, index) => {
+                    const [cx, cy] = c.center;
+                    const r = c.radius * scale;
+                    ctx.beginPath();
+                    ctx.arc(cx * scale + offsetX, cy * scale + offsetY, r, 0, 2 * Math.PI);
+                    ctx.fillStyle = mappaColori[index] || "#d3d3d3";
+                    ctx.fill();
+                });
+            })
+            .catch(err => console.error("Errore JSON:", err));
+    });
+});
+
+function showModalCanvas(id) {
+    const originalCanvas = document.getElementById("canvas__" + id);
+    const modalCanvas = document.getElementById("modalCanvas");
+
+    modalCanvas.width = originalCanvas.width * 2;
+    modalCanvas.height = originalCanvas.height * 2;
+
+    const modalCtx = modalCanvas.getContext("2d");
+    modalCtx.clearRect(0, 0, modalCanvas.width, modalCanvas.height);
+    modalCtx.drawImage(originalCanvas, 0, 0, modalCanvas.width, modalCanvas.height);
+
+    const modal = new bootstrap.Modal(document.getElementById('canvasModal'));
+    modal.show();
+}
+
+  function mostraFormModifica(id) {
+    document.getElementById('nome-container__' + id).classList.add('d-none');
+    document.getElementById('form-nome__' + id).classList.remove('d-none');
+  }
+
+  function annullaModifica(id) {
+    document.getElementById('form-nome__' + id).classList.add('d-none');
+    document.getElementById('nome-container__' + id).classList.remove('d-none');
+  }
+
+
+</script>
+
+<script>
+  function confermaRimozione() {
+    return confirm("Are you sure you want to remove this saved proposal?");
+  }
+</script>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const alertBox = document.getElementById('successAlert');
+    if (alertBox) {
+      setTimeout(() => {
+        alertBox.classList.remove('show');
+        alertBox.classList.add('fade-out');
+        setTimeout(() => alertBox.remove(), 300); // rimuove dal DOM dopo la transizione
+      }, 3500);
+    }
+  });
+</script>
+
+
+
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Modal -->
+<div class="modal fade" id="canvasModal" tabindex="-1" aria-labelledby="canvasModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-body text-center">
+        <canvas id="modalCanvas" width="720" height="600" style="max-width: 100%; height: auto;"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

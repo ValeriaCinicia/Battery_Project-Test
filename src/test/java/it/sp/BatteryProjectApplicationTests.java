@@ -1,0 +1,13 @@
+package it.sp;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class BatteryProjectApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}

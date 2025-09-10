@@ -1,0 +1,219 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+}
+
+.topbar {
+    width: 100%;
+    height: 70px;
+    background-color: rgb(71, 2, 147);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.topbar-left .brand-name {
+    font-size: 1.2rem;
+	font-family: Arial, sans-serif;
+}
+
+.topbar-right .home-link {
+    color: white;
+    font-size: 1.5rem;
+    text-decoration: none;
+}
+
+.topbar-right .home-link:hover {
+    color: #ddd;
+}
+.topbar-right a i {
+    font-size: 1.5rem;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+.topbar-right a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+	margin-top:1.2px;
+}
+
+.topbar-right a:hover {
+    text-decoration: none;
+}
+
+.topbar-right .back-link i,
+.topbar-right .home-link i {
+    font-size: 1.5rem;
+    line-height: 1;
+    vertical-align: middle;
+	margin-top:1.2px !important;
+}
+
+
+.topbar-right .back-link:hover {
+    color: #ddd;
+}
+
+
+
+
+.cell-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+}
+
+.cell-image {
+    width: 100%;
+    height: auto;
+    max-height: 480px;
+    object-fit: contain;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.high-res-img {
+    max-width: 100%;
+    height: auto;
+	width: 520px !important; 
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 0; /* Rimuove angoli stondati */
+    box-shadow: none; /* Rimuove ombra */
+}
+
+
+.cell-info h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.cell-info p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.cell-info .battery-price {
+    font-size: 27px !important;
+    font-weight: 600;
+    color: #000;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+
+
+.tag {
+    display: inline-block;
+    background-color: rgb(128, 0, 255);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-right: 12px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    font-size: 16px;
+    color: rgb(128, 0, 255);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .cell-container {
+        padding: 20px;
+    }
+
+    .cell-info h2 {
+        font-size: 26px;
+    }
+
+    .cell-info p {
+        font-size: 16px;
+    }
+}
+
+.image-card,
+.extra-card {
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+	margin-top: 30px;
+}
+.image-card {
+    max-width: 450px; /* più piccola */
+    height: 420px;     /* altezza fissa */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.high-res-img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.zoom-container {
+    position: relative;
+    display: inline-block;
+}
+
+.zoom-image {
+    width: 100%;
+    max-width: 400px;
+    display: block;
+}
+
+.zoom-lens {
+    position: absolute;
+    border: 1px solid #d4d4d4;
+    width: 100px;
+    height: 100px;
+    opacity: 0.4;
+    background-color: #ccc;
+    display: none;
+    pointer-events: none;
+}
+
+.zoom-result {
+    border: 1px solid #d4d4d4;
+    width: 300px;
+    height: 300px;
+    overflow: hidden;
+    position: absolute;
+    top: 0;
+    left: 105%;
+    background-repeat: no-repeat;
+    background-size: 800px auto; /* Adatta in base alla tua immagine */
+    display: none;
+}
+
+

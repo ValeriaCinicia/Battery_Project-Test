@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Catalogo Celle e Lamierini</title>
+    <link rel="stylesheet" th:href="@{/css/catalogo.css}">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+<body>
+	<header class="topbar">
+	    <div class="topbar-left">
+	        <span class="brand-name">2BD - Battery Build Design</span>
+	    </div>
+	    <div class="topbar-right">
+	        <a href="/" class="home-link" title="Home">
+	            <i class="fas fa-home"></i>
+	        </a>
+	    </div>
+	</header>
+
+
+	<h2 class="section-title">
+	    <span>Cells</span>
+	    <a href="/celle" class="mostra-tutto-link">View All</a>
+	</h2>
+	
+	<div style="height: 1px; background-color: rgb(0, 0, 0); margin: 0 2rem 1rem;"></div>
+
+	<div class="scroll-wrapper">
+		<button class="scroll-button left" onclick="Left('celle-scroll')">
+			<i class="fas fa-chevron-left"></i>
+		</button>
+	    <div class="scroll-container" id="celle-scroll">
+			<div th:each="cella : ${celle}">
+			  <a th:href="@{'/cella/' + ${cella.id}}" style="text-decoration: none; color: inherit;">
+			    <div class="card">
+			      <img th:src="${cella.urlImage}" alt="Immagine cella">
+			      <h3 th:text="${cella.codice}">Codice</h3>
+			      <p><strong>Type:</strong> <span th:text="${cella.tipologia}"></span></p>
+			      <p><strong>Retailer:</strong> <span th:text="${cella.rivenditore}"></span></p>
+			      <p><strong>Price:</strong> <span th:text="${cella.prezzoMedio} + ' €'"></span></p>
+			    </div>
+			  </a>
+			</div>
+	    </div>
+	    <button class="scroll-button right" onclick="Right('celle-scroll')">
+			<i class="fas fa-chevron-right"></i>
+		</button>
+	</div>
+
+	<h2 style="display: flex; justify-content: space-between; align-items: center;">
+	    <span>Metal Sheets</span>
+	    <a th:href="@{/lamierini}" class="mostra-tutto-link">View All</a>
+	</h2>
+	<div style="height: 1px; background-color: rgb(0, 0, 0); margin: 0 2rem 1rem;"></div>
+	<div class="scroll-wrapper">
+		<button class="scroll-button left" onclick="Left('lamierini-scroll')">
+			<i class="fas fa-chevron-left"></i>
+		</button>
+	    <div class="scroll-container" id="lamierini-scroll">
+			<div th:each="lamierino : ${lamierini}">
+			  <a th:href="@{'/lamierino/' + ${lamierino.id}}" style="text-decoration: none; color: inherit;">
+			    <div class="card">
+			      <img th:src="${lamierino.urlImage}" alt="Immagine lamierino">
+			      <h3 th:text="${lamierino.codice}">Codice</h3>
+			      <h3 th:text="${lamierino.descrizione}">Descrizione</h3>
+			      <p><strong>Material:</strong> <span th:text="${lamierino.materiale}">—</span></p>
+			      <p><strong>Optimal:</strong> <span th:text="${lamierino.optimal}">—</span></p>
+			      <p><strong>Acceptable:</strong> <span th:text="${lamierino.acceptable}">—</span></p>
+			      <p><strong>Poor:</strong> <span th:text="${lamierino.poor}">—</span></p>
+			      <p><strong>Price:</strong> <span th:text="${lamierino.prezzoMedio}">—</span> €/Kg</p>
+			    </div>
+			  </a>
+			</div>
+	    </div>
+	    <button class="scroll-button right" onclick="Right('lamierini-scroll')">
+			<i class="fas fa-chevron-right"></i>
+		</button>
+	</div>
+	<script src="/js/script.js"></script>
+
+</body>
+</html>
+
+
