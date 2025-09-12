@@ -4,7 +4,8 @@ let misure = [];
 let angoli = [];
 let vertici = [];
 let misure_px = [];
-let misure_cm = [];
+//let misure_cm = [];
+let misure_mm = [];
 
 
 // === LISTENER AL CARICAMENTO DEL DOM ===
@@ -27,7 +28,8 @@ document.addEventListener("DOMContentLoaded", function () {
   let isDrawing = false;
   let startX = 0, startY = 0, tempX = 0, tempY = 0;
   //const CM_PER_PIXEL = 0.026458;
-  const CM_PER_PIXEL = 2.54 / measureCssPPI();
+  //const CM_PER_PIXEL = 2.54 / measureCssPPI();
+  const MM_PER_PIXEL = 25.4 / measureCssPPI();
   const snapThreshold = 15;
   let selectedLine = null;
   let selectedPoint = null;
@@ -135,24 +137,28 @@ document.addEventListener("DOMContentLoaded", function () {
   function rebuildStateFromLines() {
     misure.length = 0;
     misure_px.length = 0;
-    misure_cm.length = 0;
+    //misure_cm.length = 0; // la manteniamo per retro-compatibilità lato server
+    misure_mm.length = 0; // nuovo
     vertici.length = 0;
 
     for (const line of lines) {
       const lenPx = distance(line.x1, line.y1, line.x2, line.y2);
-      const lenCm = lenPx * CM_PER_PIXEL;
+      const lenMm = lenPx * MM_PER_PIXEL;
+      //const lenCm = lenMm / 10;
 
       // retro-compatibilità: "misure" resta in pixel
       misure.push(lenPx.toFixed(2));
 
-      // nuovi array espliciti
+      // nuovi arrays
       misure_px.push(lenPx.toFixed(2));
-      misure_cm.push(lenCm.toFixed(2));
+      misure_mm.push(lenMm.toFixed(1)); // di solito 0.1 mm è abbastanza
+      //misure_cm.push(lenCm.toFixed(2)); // opzionale: utile se il backend usa ancora i cm
 
       addVertex(line.x1, line.y1);
       addVertex(line.x2, line.y2);
     }
   }
+
 
 
   function addVertex(x, y) {
@@ -206,11 +212,11 @@ document.addEventListener("DOMContentLoaded", function () {
     ctx.beginPath(); ctx.arc(x1, y1, 4, 0, 2 * Math.PI); ctx.fill();
     ctx.beginPath(); ctx.arc(x2, y2, 4, 0, 2 * Math.PI); ctx.fill();
     ctx.font = "14px Arial";
-    if (showLength) {
-      const dx = x2 - x1, dy = y2 - y1;
-      const cm = (Math.sqrt(dx * dx + dy * dy) * CM_PER_PIXEL).toFixed(2);
-      ctx.fillText(`${cm} cm`, (x1 + x2) / 2 + 5, (y1 + y2) / 2 - 5);
-    }
+	if (showLength) {
+	    const dx = x2 - x1, dy = y2 - y1;
+	    const mm = (Math.sqrt(dx*dx + dy*dy) * MM_PER_PIXEL).toFixed(1);
+	    ctx.fillText(`${mm} mm`, (x1 + x2)/2 + 5, (y1 + y2)/2 - 5);
+	}
   }
 
   function distance(x1, y1, x2, y2) {
@@ -341,13 +347,22 @@ document.addEventListener("DOMContentLoaded", function () {
 	
 	const fullJson = {
 	  disegno: {
-	    scale_cm_per_px: CM_PER_PIXEL,  // utile per riconversioni lato server
+	    // Nuovo: scala in millimetri per pixel
+	    scale_mm_per_px: MM_PER_PIXEL,
+
+	    // (Opzionale ma utile per retro-compatibilità se il backend lo usava)
+	    scale_cm_per_px: MM_PER_PIXEL / 10,
+
 	    lines: convertedLines,
-	    // misure in pixel (retro-compatibilità)
+
+	    // retro-compat: misure in pixel
 	    misure: [...misure],
-	    // nuove chiavi esplicite
+
+	    // chiavi esplicite
 	    misure_px: [...misure_px],
-	    misure_cm: [...misure_cm],
+	    misure_mm: [...misure_mm],
+	    //misure_cm: [...misure_cm], // opzionale
+
 	    angoli: [...angoli],
 	    vertici: [...vertici]
 	  }
